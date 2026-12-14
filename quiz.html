@@ -1,0 +1,122 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>General Knowledge Quiz | Task Done</title>
+<style>
+body {
+  margin: 0;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+  background: #f3f6fb;
+  color: #17243b;
+}
+.container {
+  max-width: 650px;
+  margin: 25px auto;
+  background: white;
+  padding: 25px;
+  border-radius: 15px;
+}
+h1 { color: #142b50; }
+.question {
+  margin: 22px 0;
+  padding: 15px;
+  background: #f3f6fb;
+  border-radius: 10px;
+}
+label {
+  display: block;
+  margin: 12px 0;
+}
+button {
+  background: #2164d8;
+  color: white;
+  border: 0;
+  padding: 13px 22px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+#result {
+  margin-top: 20px;
+  font-weight: bold;
+  line-height: 1.7;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h1>📝 General Knowledge Quiz</h1>
+  <p>Answer all three questions to complete this practice task.</p>
+
+  <form id="quizForm">
+
+    <div class="question">
+      <h3>1. What is the capital of Pakistan?</h3>
+      <label><input type="radio" name="q1" value="a"> Lahore</label>
+      <label><input type="radio" name="q1" value="b"> Islamabad</label>
+      <label><input type="radio" name="q1" value="c"> Karachi</label>
+    </div>
+
+    <div class="question">
+      <h3>2. Which planet is known as the Red Planet?</h3>
+      <label><input type="radio" name="q2" value="a"> Mars</label>
+      <label><input type="radio" name="q2" value="b"> Venus</label>
+      <label><input type="radio" name="q2" value="c"> Jupiter</label>
+    </div>
+
+    <div class="question">
+      <h3>3. How many days are there in a week?</h3>
+      <label><input type="radio" name="q3" value="a"> Five</label>
+      <label><input type="radio" name="q3" value="b"> Six</label>
+      <label><input type="radio" name="q3" value="c"> Seven</label>
+    </div>
+
+    <button type="submit">Submit Answers</button>
+  </form>
+
+  <div id="result"></div>
+
+  <p><a href="tasks.html">← Back to Tasks</a></p>
+  <p><a href="index.html">← Home</a></p>
+</div>
+
+<script>
+document.getElementById("quizForm").addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  const answers = {
+    q1: "b",
+    q2: "a",
+    q3: "c"
+  };
+
+  let score = 0;
+
+  for (let question in answers) {
+    const selected = document.querySelector(
+      'input[name="' + question + '"]:checked'
+    );
+
+    if (selected && selected.value === answers[question]) {
+      score++;
+    }
+  }
+
+  const result = document.getElementById("result");
+
+  if (score === 3) {
+    result.textContent =
+      "Congratulations! You completed the quiz and earned 10 Demo Points.";
+  } else {
+    result.textContent =
+      "Your score: " + score + "/3. Please try again.";
+  }
+});
+</script>
+
+</body>
+</html>
